@@ -39,6 +39,12 @@ const { doc: fixed, applied } = fix(doc);
 - Options: Configure rule severities (`error`, `warn`, `off`).
 - CLI: `npx openapi-style-lint <lint|fix> <path>` with 10 MiB input limit and standard exit codes (0 clean, 1 errors, 2 usage/IO).
 
+## Agent skill
+
+`skill/openapi-style-lint/` packages the ten rules and the four safe autofixes as an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. It bundles a standard-library Python script, so it runs without installing or building this package. Copy the folder into your agent's skills directory (for example `~/.claude/skills/`) and ask the agent to lint or clean an OpenAPI file.
+
+The skill reads JSON documents, applies the same rule ids, severities and fix order as this package, and never modifies the input file. See `skill/openapi-style-lint/references/rules.md`.
+
 ## Why not Spectral or Redocly?
 
 `@trysac/openapi-style-lint` offers 10 specific, fixed style rules and guaranteed safe, idempotent autofixes without external rule engines or configuration dependency bloat.
