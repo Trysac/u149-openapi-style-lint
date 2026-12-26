@@ -31,13 +31,22 @@ const { doc: fixed, applied } = fix(doc);
 // 'fixed' paths key: "/users"
 ```
 
+## Command line
+
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js lint openapi.json
+```
+
 ## Public API Summary
 
 - `lint(doc: unknown, opts?: LintOptions): Finding[]`: Validates OpenAPI 3.0/3.1 JSON.
 - `fix(doc: unknown, opts?: LintOptions): { doc: unknown, applied: AppliedFix[] }`: Applies safe, non-destructive fixes. Uses `structuredClone` to keep input immutable.
 - `LintError`: Thrown for structural issues (unsupported_version, invalid_document, too_deep).
 - Options: Configure rule severities (`error`, `warn`, `off`).
-- CLI: `npx openapi-style-lint <lint|fix> <path>` with 10 MiB input limit and standard exit codes (0 clean, 1 errors, 2 usage/IO).
+- CLI: `node dist/bin.js <lint|fix> <path>` from a built clone, with 10 MiB input limit and standard exit codes (0 clean, 1 errors, 2 usage/IO).
 
 ## Agent skill
 
